@@ -1,6 +1,6 @@
 +++
 date = '2026-11-29T13:28:00+08:00'
-draft = True
+draft = true
 title = '另一片时空的美好'
 categories = ['云想']
 tags = ['忧郁','徒劳']
