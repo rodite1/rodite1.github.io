@@ -327,6 +327,23 @@ body.list:has(#home-slider)::before {
 .home-card-title a { color: #fff; transition: color var(--transition); }
 .home-card-title a:hover { color: var(--text-secondary); }
 
+/* 置顶徽标（首页文章卡片右上角；隐藏文章置顶卡解锁后同样可见） */
+.home-card .pin-badge {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 3;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #b9c4e6;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+.home-card:has(.pin-badge) .home-card-title { padding-right: 56px; }
+
 .home-card-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; }
 .home-card-date { color: var(--text-tertiary); }
 .home-card-cat {

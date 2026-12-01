@@ -2,7 +2,14 @@
 {{- $mainSections := site.Params.mainSections | default (slice "posts") }}
 {{- $pages := where site.RegularPages "Type" "in" $mainSections }}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
-{{- $paginator := .Paginate $pages }}
+{{- /* 置顶：front matter 写 pinned = true 的文章排在最前（置顶组与普通组内部均按日期新→旧）。
+       secret 置顶卡片在解锁前带 hidden 不显示，解锁后出现在列表顶部，满足"解锁前只见普通置顶" */}}
+{{- $pinned := where $pages "Params.pinned" true }}
+{{- $unpinned := where $pages "Params.pinned" "ne" true }}
+{{- $sorted := slice }}
+{{- range $pinned.ByDate.Reverse }}{{ $sorted = $sorted | append . }}{{ end }}
+{{- range $unpinned.ByDate.Reverse }}{{ $sorted = $sorted | append . }}{{ end }}
+{{- $paginator := .Paginate $sorted }}
 
 {{- /* ===== 首屏 hero（轮播背景 + 头像 + 标题 + 打字机 + 统计） ===== */}}
 {{- partial "home/hero.html" . }}

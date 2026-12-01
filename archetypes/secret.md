@@ -7,4 +7,5 @@ draft = true
 # date = 2026-11-25
 # tags = ['标签']
 # categories = ['分类']
+# pinned = true   # 可选：置顶（解锁后排在首页列表最前）
 +++

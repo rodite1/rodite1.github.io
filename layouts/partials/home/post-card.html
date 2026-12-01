@@ -1,6 +1,9 @@
 {{- $page := .Page }}
 {{- $isSecret := eq $page.Section "secret" }}
 <article class="home-card{{ if $isSecret }} secret-card{{ end }}"{{ if $isSecret }} data-secret hidden{{ end }}>
+    {{- if $page.Params.pinned }}
+    <span class="pin-badge">置顶</span>
+    {{- end }}
     {{- if $isSecret }}
     {{- /* 隐藏文章：不输出标题明文，解锁后由前端解密填入 */}}
     <h2 class="home-card-title" data-secret-title="{{ $page.Permalink }}">🔒 隐藏文章</h2>
