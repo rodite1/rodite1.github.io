@@ -80,6 +80,24 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 
+<!-- ==================== 顺滑滚动（Lenis，全站；尊重减少动态偏好） ==================== -->
+<script src="https://registry.npmmirror.com/lenis/1.3.30/files/dist/lenis.min.js"></script>
+<script>
+(function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof Lenis === "undefined") return;   // CDN 未加载时退回浏览器原生滚动
+    var lenis = new Lenis({
+        duration: 1.15,   // 滚动惯性时长（秒），越大越"缓"
+        anchors: true     // 平滑处理页内锚点（菜单、#top、标题锚点）
+    });
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+})();
+</script>
+
 <!-- ==================== 隐藏内容解密模块（全站，Web Crypto） ==================== -->
 <script>
 var SecretVault = (function() {

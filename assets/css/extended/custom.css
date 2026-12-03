@@ -20,11 +20,11 @@
 }
 
 /* ---------- 全局 ---------- */
-html { scroll-behavior: smooth; }
+/* 顺滑滚动交给 Lenis 处理（extend_footer），CSS smooth 会与其冲突 */
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-family: "LXGW WenKai Lite", "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 ::selection { background: rgba(255, 255, 255, 0.25); color: #fff; }

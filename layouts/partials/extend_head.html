@@ -7,6 +7,9 @@
 {{- end }}
 {{- end }}
 
+{{- /* 霞鹜文楷网页字体（Lite 版，按 unicode-range 拆分子集按需加载；走国内 npm 镜像加速） */}}
+<link rel="stylesheet" href="https://registry.npmmirror.com/lxgw-wenkai-lite-webfont/1.7.0/files/style.css">
+
 {{- /* Waline 评论样式（仅文章页且已配置 serverURL 时加载；走国内 npm 镜像加速） */}}
 {{- $waline := site.Params.waline }}
 {{- if and .IsPage $waline (ne (strings.TrimSpace $waline.serverURL) "") }}
